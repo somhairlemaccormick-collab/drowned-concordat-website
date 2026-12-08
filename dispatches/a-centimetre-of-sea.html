@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The price of a centimetre, and a week in the cupboard — Dispatches</title>
+<meta name="description" content="A new study works out how much safe land coral islands lose for every centimetre the sea rises, and British civil servants are reportedly told to keep more food at home than the public is. Two real stories from the week.">
+<link rel="canonical" href="https://thedrownedconcordat.com/dispatches/a-centimetre-of-sea">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Dispatches — The Drowned Concordat" href="/dispatches/feed.xml">
+<meta property="og:title" content="The price of a centimetre, and a week in the cupboard — Dispatches">
+<meta property="og:description" content="A new study works out how much safe land coral islands lose for every centimetre the sea rises, and British civil servants are reportedly told to keep more food at home than the public is. Two real stories from the week.">
+<meta property="og:image" content="https://thedrownedconcordat.com/images/world/bulwark-coast.jpg">
+<meta property="og:url" content="https://thedrownedconcordat.com/dispatches/a-centimetre-of-sea">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg-deep: #05060a; --bg-panel: #0b0e16; --line: rgba(255,255,255,0.08);
+  --text-main: #e8e6df; --text-dim: #8b8f9c; --accent: #7fd8ff;
+  --accent-warm: #d9a86c; --accent-glow: rgba(127, 216, 255, 0.35);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg-deep); color: var(--text-main); font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; position: relative; }
+.stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.45;
+  background-image: radial-gradient(1px 1px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 140px 80px, #fff, transparent),
+  radial-gradient(1.5px 1.5px at 300px 150px, #fff, transparent), radial-gradient(1px 1px at 520px 220px, #fff, transparent),
+  radial-gradient(1.5px 1.5px at 640px 40px, #fff, transparent), radial-gradient(1px 1px at 880px 100px, #fff, transparent),
+  radial-gradient(1px 1px at 1000px 300px, #fff, transparent);
+  background-size: 1100px 500px; }
+.glow-orb { position: fixed; border-radius: 50%; filter: blur(90px); z-index: 0; pointer-events: none;
+  width: 480px; height: 480px; background: var(--accent-glow); top: -160px; right: -120px; opacity: 0.7; }
+header, main, footer { position: relative; z-index: 1; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 32px 6vw; border-bottom: 1px solid var(--line); }
+.pen-name { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; letter-spacing: 0.08em; color: var(--text-dim); text-decoration: none; }
+nav a { color: var(--text-dim); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; margin-left: 36px; transition: color 0.25s ease; }
+nav a:hover, nav a[aria-current] { color: var(--accent); }
+nav a.nav-buy { color: var(--accent); }
+nav a { white-space: nowrap; }
+@media (max-width: 1400px) and (min-width: 801px) { nav a { margin-left: 22px; font-size: 0.8rem; } }
+@media (max-width: 1200px) and (min-width: 801px) { nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 20px; } nav a { margin-left: 0; } }
+.section-tag { font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent-warm); margin-bottom: 18px; }
+.page-head { text-align: center; padding: 110px 6vw 60px; max-width: 760px; margin: 0 auto; }
+.page-head h1 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(3rem, 8vw, 5.8rem); line-height: 0.95;
+  background: linear-gradient(180deg, #ffffff 0%, #b9c2cf 60%, #6f7889 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.page-head p { margin-top: 24px; color: var(--text-dim); font-weight: 300; line-height: 1.7; font-size: clamp(1rem, 1.5vw, 1.15rem); }
+.page-head em { color: var(--accent-warm); font-style: italic; }
+.feed-link { display: inline-block; margin-top: 22px; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+.feed-link:hover { text-decoration: underline; }
+
+.post-list { max-width: 960px; margin: 0 auto; padding: 0 6vw 120px; display: grid; gap: 28px; }
+.post-card { display: grid; grid-template-columns: 300px 1fr; background: linear-gradient(160deg, var(--bg-panel), #05060a);
+  border: 1px solid var(--line); border-radius: 4px; overflow: hidden; text-decoration: none; color: inherit;
+  transition: transform 0.35s ease, border-color 0.35s ease; }
+.post-card:hover { transform: translateY(-6px); border-color: rgba(127,216,255,0.4); }
+.post-card img { width: 100%; height: 100%; min-height: 200px; object-fit: cover; display: block; }
+.post-card .body { padding: 28px 30px; }
+.post-card time, .post-meta time { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.post-card h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.8rem; line-height: 1.15; margin-top: 10px; }
+.post-card p { margin-top: 12px; color: var(--text-dim); font-weight: 300; line-height: 1.65; font-size: 0.95rem; }
+.post-card .more { margin-top: 16px; display: inline-block; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-warm); }
+.empty { text-align: center; color: var(--text-dim); padding: 40px 0 120px; font-style: italic; }
+
+article.post { max-width: 720px; margin: 0 auto; padding: 100px 6vw 40px; }
+.post-meta { text-align: center; }
+article.post h1 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; text-align: center; margin-top: 16px; }
+.post-dek { text-align: center; margin: 22px auto 0; color: var(--text-dim); font-weight: 300; line-height: 1.7; font-size: 1.08rem; max-width: 600px; }
+.post-hero { margin: 50px 0 46px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 60px rgba(127,216,255,0.06); }
+.post-hero img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: cover; }
+.prose p, .prose li { color: #c9c8c2; line-height: 1.85; font-weight: 300; font-size: 1.04rem; }
+.prose p { margin-bottom: 20px; }
+.prose h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.9rem; line-height: 1.15; margin: 48px 0 16px; color: var(--text-main); }
+.prose h3 { font-size: 0.8rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent-warm); margin: 40px 0 12px; font-weight: 500; }
+.prose a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(127,216,255,0.35); }
+.prose a:hover { border-bottom-color: var(--accent); }
+.prose strong { color: var(--text-main); font-weight: 500; }
+.prose em { color: var(--accent-warm); }
+.prose ul, .prose ol { margin: 0 0 20px 22px; }
+.prose blockquote { border-left: 2px solid var(--accent); padding: 4px 0 4px 22px; margin: 28px 0; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-style: italic; color: var(--text-main); }
+.prose blockquote p { font-size: inherit; color: inherit; margin: 0; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 44px 0; }
+.sources { margin-top: 54px; padding-top: 28px; border-top: 1px solid var(--line); }
+.sources h2 { font-size: 0.75rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--text-dim); font-weight: 500; margin-bottom: 14px; }
+.sources ol { margin-left: 20px; }
+.sources li { color: var(--text-dim); font-size: 0.88rem; line-height: 1.6; margin-bottom: 8px; font-weight: 300; }
+.sources a { color: var(--accent); text-decoration: none; }
+.sources a:hover { text-decoration: underline; }
+.post-cta { max-width: 720px; margin: 0 auto 110px; padding: 40px 6vw 0; text-align: center; }
+.post-cta p { color: var(--text-dim); font-weight: 300; line-height: 1.7; }
+.post-cta em { color: var(--accent-warm); }
+.cta-row { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+.btn { padding: 14px 30px; border-radius: 2px; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; transition: all 0.3s ease; display: inline-block; }
+.btn-primary { background: var(--accent); color: #05060a; font-weight: 600; box-shadow: 0 0 30px var(--accent-glow); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { border: 1px solid var(--line); color: var(--text-main); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+footer { padding: 60px 6vw 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; border-top: 1px solid var(--line); }
+.footer-mark { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--text-dim); font-size: 0.9rem; }
+.socials { display: flex; gap: 22px; }
+.socials a { color: var(--text-dim); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.socials a:hover { color: var(--accent); }
+
+@media (max-width: 800px) {
+  header { flex-wrap: wrap; gap: 14px; }
+  nav { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+  nav a { margin-left: 0; }
+  .post-card { grid-template-columns: 1fr; }
+  .post-card img { min-height: 0; aspect-ratio: 16/9; height: auto; }
+  .post-card .body { padding: 22px 22px 26px; }
+  article.post { padding-top: 70px; }
+}
+</style>
+</head>
+<body>
+  <div class="stars"></div><div class="glow-orb"></div>
+  <header>
+    <a class="pen-name" href="/">Hamish C. Rannoch</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/books">The Series</a>
+      <a href="/books#novellas">Novellas</a>
+      <a href="/cast">Cast &amp; Factions</a>
+      <a href="/world">The World</a>
+      <a href="/dispatches/" aria-current="page">Dispatches</a>
+      <a href="/#about">About</a>
+      <a class="nav-buy" href="https://www.amazon.com/dp/B0HJLRN48X" target="_blank" rel="noopener">Buy Book One</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <div class="post-meta"><div class="section-tag">Dispatch</div><time datetime="2026-12-08">8 December 2026</time></div>
+      <h1>The price of a centimetre, and a week in the cupboard</h1>
+      <p class="post-dek">A new study works out how much safe land coral islands lose for every centimetre the sea rises, and British civil servants are reportedly told to keep more food at home than the public is. Two real stories from the week.</p>
+      <figure class="post-hero"><img src="/images/world/bulwark-coast.jpg" alt="Towers and green terraces running along the top of a vast sea wall, with open ocean beyond" width="1280" height="720"></figure>
+      <div class="prose">
+<p>Two small numbers this week. One is measured in centimetres and the other in tins, and I haven&rsquo;t been able to stop doing the sums on either.</p>
+<h2>What a centimetre costs</h2>
+<p>Atolls are low rings of coral island, and they have nowhere to retreat to. A new study in the journal PNAS, reported by Carbon Brief, looked at 162 of them across 12 countries in the Pacific and Indian oceans, including the Maldives, Kiribati and Tuvalu. The researchers counted land as safe if it isn&rsquo;t permanently under water and isn&rsquo;t flooded by waves at least once in an average year. Then they raised the sea. Roughly speaking, each extra centimetre costs 1% of that safe land, until about half of it has gone.</p>
+<p>Even if emissions fall very quickly, the study has 35% of the land becoming unsafe by 2100. On something closer to today&rsquo;s policies it is 45%. As lead author Tessa Möller puts it, &ldquo;every centimetre of sea level rise matters&rdquo;. Not everyone agrees on the detail. Other scientists told Carbon Brief that the model leaves out human adaptation, and the way waves can pile up sand and build islands higher. Möller&rsquo;s answer is that those natural defences rely on coral reefs, which are bleaching.</p>
+<h3>Why it caught my eye</h3>
+<p>We tend to picture a drowned country as one that has slipped beneath the surface. This study says the trouble starts long before that, when a place is still dry on most days and wet on the wrong ones. At the bottom of the Delta there is a level called the Bilge, where the water never quite leaves and people live there anyway. I used to think of the Bilge as the end of a process. Now I wonder how many years it spent being flooded only once in a while.</p>
+<h2>Seven days for some, three for the rest</h2>
+<p>Since October, the British government&rsquo;s Be Ready campaign has asked households to keep three days of supplies for an emergency. ITV&rsquo;s rundown of the checklist includes food that needs no fridge or cooker, a torch, a radio, some cash, and about three litres of drinking water per person per day.</p>
+<p>Last week Politico reported that some civil servants had heard a bigger number. According to one person who was there, officials on a virtual call held weeks before the campaign began suggested keeping seven days of food and water. The reason was plumbing: &ldquo;if the electricity goes then the water goes&rdquo;, and putting it right could take a week. Some of those listening had apparently assumed the water network had its own generators. It&rsquo;s worth being careful here. This is one attendee&rsquo;s account of informal advice. Asked whether the public should now plan for seven days, the Prime Minister&rsquo;s spokesman said only that the public guidance was already out, and the government says Be Ready is meant to cover up to three days in an everyday emergency.</p>
+<h3>Why it caught my eye</h3>
+<p>Start with the pumps. The Delta is dry because machines keep it dry, and nobody who lives there thinks about the power supply on a good day. Nor do we, when we turn on a tap.</p>
+<p>Then there are the two numbers. There may be a perfectly dull explanation, and there usually is. But the Council behind the Bulwark rations everyone inside it, down to the last gram of gel, and a system like that runs on people believing the sums are the same for everybody. Three or seven is only a question about tins. It&rsquo;s also a question about who was on the call.</p>
+<hr />
+<p>That&rsquo;s it for this week. If you spot a story that belongs here, send it my way on <a href="https://www.instagram.com/hamish.c.rannoch/">Instagram</a>. And if you&rsquo;d like to know who does the counting in the Delta, Book One, <em>The Rise of the Covenant</em>, is out now.</p>
+      </div>
+      <aside class="sources">
+        <h2>Sources</h2>
+        <ol>
+          <li>Carbon Brief: <a href="https://www.carbonbrief.org/sea-level-rise-at-least-one-third-of-land-on-tropical-atolls-to-become-unsafe-by-2100" target="_blank" rel="noopener">Sea level rise: At least one-third of land on tropical atolls to &#x27;become unsafe&#x27; by 2100 (7 December 2026)</a></li>
+          <li>Daily Express, via AOL: <a href="https://www.aol.co.uk/articles/civil-servants-told-stockpile-seven-175500000.html" target="_blank" rel="noopener">Civil servants told to stockpile seven days&#x27; worth of food and water (2 December 2026)</a></li>
+          <li>International Business Times: <a href="https://www.ibtimes.com/british-civil-servants-seven-day-emergency-supplies-3810396" target="_blank" rel="noopener">British Civil Servants Reportedly Advised to Stockpile 7 Days Worth of Food and Water (2 December 2026)</a></li>
+          <li>ITV News: <a href="https://www.itv.com/news/2026-10-23/what-items-are-on-the-be-ready-checklist-and-how-can-households-get-prepared" target="_blank" rel="noopener">What items are on the &#x27;Be Ready&#x27; checklist and how can households get prepared? (23 October 2026)</a></li>
+        </ol>
+      </aside>
+    </article>
+    <section class="post-cta">
+      <p>The world behind the wall is fiction. <em>The Rise of the Covenant</em>, Book One of The Drowned Concordat, is out now on Kindle.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HJLRN48X" target="_blank" rel="noopener">Buy Book One</a>
+        <a class="btn btn-ghost" href="/dispatches/">More Dispatches</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-mark">Hamish C. Rannoch — The Drowned Concordat</div>
+    <div class="socials">
+      <a href="/dispatches/feed.xml">RSS</a>
+      <a href="https://www.instagram.com/hamish.c.rannoch/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@hamish.c.rannoch" target="_blank" rel="noopener">TikTok</a>
+      <a href="mailto:hamish.c.rannoch@gmail.com">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
