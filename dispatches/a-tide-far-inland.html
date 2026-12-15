@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A tide 200 km inland, and fat grown by yeast — Dispatches</title>
+<meta name="description" content="Tide gauges show the sea&#x27;s reach stretching far up American rivers, a Swedish company grows fat from yeast at industrial scale, and Pakistan runs short of wheat. Three real stories from the week.">
+<link rel="canonical" href="https://thedrownedconcordat.com/dispatches/a-tide-far-inland">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Dispatches — The Drowned Concordat" href="/dispatches/feed.xml">
+<meta property="og:title" content="A tide 200 km inland, and fat grown by yeast — Dispatches">
+<meta property="og:description" content="Tide gauges show the sea&#x27;s reach stretching far up American rivers, a Swedish company grows fat from yeast at industrial scale, and Pakistan runs short of wheat. Three real stories from the week.">
+<meta property="og:image" content="https://thedrownedconcordat.com/images/world/delta-transit.jpg">
+<meta property="og:url" content="https://thedrownedconcordat.com/dispatches/a-tide-far-inland">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg-deep: #05060a; --bg-panel: #0b0e16; --line: rgba(255,255,255,0.08);
+  --text-main: #e8e6df; --text-dim: #8b8f9c; --accent: #7fd8ff;
+  --accent-warm: #d9a86c; --accent-glow: rgba(127, 216, 255, 0.35);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg-deep); color: var(--text-main); font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; position: relative; }
+.stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.45;
+  background-image: radial-gradient(1px 1px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 140px 80px, #fff, transparent),
+  radial-gradient(1.5px 1.5px at 300px 150px, #fff, transparent), radial-gradient(1px 1px at 520px 220px, #fff, transparent),
+  radial-gradient(1.5px 1.5px at 640px 40px, #fff, transparent), radial-gradient(1px 1px at 880px 100px, #fff, transparent),
+  radial-gradient(1px 1px at 1000px 300px, #fff, transparent);
+  background-size: 1100px 500px; }
+.glow-orb { position: fixed; border-radius: 50%; filter: blur(90px); z-index: 0; pointer-events: none;
+  width: 480px; height: 480px; background: var(--accent-glow); top: -160px; right: -120px; opacity: 0.7; }
+header, main, footer { position: relative; z-index: 1; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 32px 6vw; border-bottom: 1px solid var(--line); }
+.pen-name { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; letter-spacing: 0.08em; color: var(--text-dim); text-decoration: none; }
+nav a { color: var(--text-dim); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; margin-left: 36px; transition: color 0.25s ease; }
+nav a:hover, nav a[aria-current] { color: var(--accent); }
+nav a.nav-buy { color: var(--accent); }
+nav a { white-space: nowrap; }
+@media (max-width: 1400px) and (min-width: 801px) { nav a { margin-left: 22px; font-size: 0.8rem; } }
+@media (max-width: 1200px) and (min-width: 801px) { nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 20px; } nav a { margin-left: 0; } }
+.section-tag { font-size: 0.78rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent-warm); margin-bottom: 18px; }
+.page-head { text-align: center; padding: 110px 6vw 60px; max-width: 760px; margin: 0 auto; }
+.page-head h1 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(3rem, 8vw, 5.8rem); line-height: 0.95;
+  background: linear-gradient(180deg, #ffffff 0%, #b9c2cf 60%, #6f7889 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.page-head p { margin-top: 24px; color: var(--text-dim); font-weight: 300; line-height: 1.7; font-size: clamp(1rem, 1.5vw, 1.15rem); }
+.page-head em { color: var(--accent-warm); font-style: italic; }
+.feed-link { display: inline-block; margin-top: 22px; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+.feed-link:hover { text-decoration: underline; }
+
+.post-list { max-width: 960px; margin: 0 auto; padding: 0 6vw 120px; display: grid; gap: 28px; }
+.post-card { display: grid; grid-template-columns: 300px 1fr; background: linear-gradient(160deg, var(--bg-panel), #05060a);
+  border: 1px solid var(--line); border-radius: 4px; overflow: hidden; text-decoration: none; color: inherit;
+  transition: transform 0.35s ease, border-color 0.35s ease; }
+.post-card:hover { transform: translateY(-6px); border-color: rgba(127,216,255,0.4); }
+.post-card img { width: 100%; height: 100%; min-height: 200px; object-fit: cover; display: block; }
+.post-card .body { padding: 28px 30px; }
+.post-card time, .post-meta time { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.post-card h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.8rem; line-height: 1.15; margin-top: 10px; }
+.post-card p { margin-top: 12px; color: var(--text-dim); font-weight: 300; line-height: 1.65; font-size: 0.95rem; }
+.post-card .more { margin-top: 16px; display: inline-block; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-warm); }
+.empty { text-align: center; color: var(--text-dim); padding: 40px 0 120px; font-style: italic; }
+
+article.post { max-width: 720px; margin: 0 auto; padding: 100px 6vw 40px; }
+.post-meta { text-align: center; }
+article.post h1 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; text-align: center; margin-top: 16px; }
+.post-dek { text-align: center; margin: 22px auto 0; color: var(--text-dim); font-weight: 300; line-height: 1.7; font-size: 1.08rem; max-width: 600px; }
+.post-hero { margin: 50px 0 46px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 60px rgba(127,216,255,0.06); }
+.post-hero img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: cover; }
+.prose p, .prose li { color: #c9c8c2; line-height: 1.85; font-weight: 300; font-size: 1.04rem; }
+.prose p { margin-bottom: 20px; }
+.prose h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.9rem; line-height: 1.15; margin: 48px 0 16px; color: var(--text-main); }
+.prose h3 { font-size: 0.8rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent-warm); margin: 40px 0 12px; font-weight: 500; }
+.prose a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(127,216,255,0.35); }
+.prose a:hover { border-bottom-color: var(--accent); }
+.prose strong { color: var(--text-main); font-weight: 500; }
+.prose em { color: var(--accent-warm); }
+.prose ul, .prose ol { margin: 0 0 20px 22px; }
+.prose blockquote { border-left: 2px solid var(--accent); padding: 4px 0 4px 22px; margin: 28px 0; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-style: italic; color: var(--text-main); }
+.prose blockquote p { font-size: inherit; color: inherit; margin: 0; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 44px 0; }
+.sources { margin-top: 54px; padding-top: 28px; border-top: 1px solid var(--line); }
+.sources h2 { font-size: 0.75rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--text-dim); font-weight: 500; margin-bottom: 14px; }
+.sources ol { margin-left: 20px; }
+.sources li { color: var(--text-dim); font-size: 0.88rem; line-height: 1.6; margin-bottom: 8px; font-weight: 300; }
+.sources a { color: var(--accent); text-decoration: none; }
+.sources a:hover { text-decoration: underline; }
+.post-cta { max-width: 720px; margin: 0 auto 110px; padding: 40px 6vw 0; text-align: center; }
+.post-cta p { color: var(--text-dim); font-weight: 300; line-height: 1.7; }
+.post-cta em { color: var(--accent-warm); }
+.cta-row { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+.btn { padding: 14px 30px; border-radius: 2px; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; transition: all 0.3s ease; display: inline-block; }
+.btn-primary { background: var(--accent); color: #05060a; font-weight: 600; box-shadow: 0 0 30px var(--accent-glow); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { border: 1px solid var(--line); color: var(--text-main); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+footer { padding: 60px 6vw 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; border-top: 1px solid var(--line); }
+.footer-mark { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--text-dim); font-size: 0.9rem; }
+.socials { display: flex; gap: 22px; }
+.socials a { color: var(--text-dim); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.socials a:hover { color: var(--accent); }
+
+@media (max-width: 800px) {
+  header { flex-wrap: wrap; gap: 14px; }
+  nav { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+  nav a { margin-left: 0; }
+  .post-card { grid-template-columns: 1fr; }
+  .post-card img { min-height: 0; aspect-ratio: 16/9; height: auto; }
+  .post-card .body { padding: 22px 22px 26px; }
+  article.post { padding-top: 70px; }
+}
+</style>
+</head>
+<body>
+  <div class="stars"></div><div class="glow-orb"></div>
+  <header>
+    <a class="pen-name" href="/">Hamish C. Rannoch</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/books">The Series</a>
+      <a href="/books#novellas">Novellas</a>
+      <a href="/cast">Cast &amp; Factions</a>
+      <a href="/world">The World</a>
+      <a href="/dispatches/" aria-current="page">Dispatches</a>
+      <a href="/#about">About</a>
+      <a class="nav-buy" href="https://www.amazon.com/dp/B0HJLRN48X" target="_blank" rel="noopener">Buy Book One</a>
+    </nav>
+  </header>
+  <main>
+    <article class="post">
+      <div class="post-meta"><div class="section-tag">Dispatch</div><time datetime="2026-12-15">15 December 2026</time></div>
+      <h1>A tide 200 km inland, and fat grown by yeast</h1>
+      <p class="post-dek">Tide gauges show the sea&#x27;s reach stretching far up American rivers, a Swedish company grows fat from yeast at industrial scale, and Pakistan runs short of wheat. Three real stories from the week.</p>
+      <figure class="post-hero"><img src="/images/world/delta-transit.jpg" alt="Crowds moving through a vast glass transit hall, a train arriving beneath surveillance signs" width="1280" height="720"></figure>
+      <div class="prose">
+<p>This week the sea turns up a long way from the beach, the fat comes out of a vat, and a country that grows its own bread finds it hasn&rsquo;t grown quite enough.</p>
+<h2>The sea, a long way upriver</h2>
+<p>Albany, the capital of New York State, sits about 230 km up the Hudson from New York Harbor, and the river there still rises and falls with the tide. That is the starting point for work by Stefan Talke, a coastal engineer at Cal Poly, presented at the American Geophysical Union&rsquo;s annual meeting and reported by Eos. His team studied records from more than 300 US tide gauges, some reaching back to the 1870s, and found that changes at the coast shape long-term water levels more than 200 km inland.</p>
+<p>The catch is that dredging and channel deepening lowered river levels in places like Albany, Portland and Sacramento, sometimes by a metre or two, masking the slow rise underneath. Allowing for that, plus river flow, wind and tides, the team found inland water levels rising by anywhere from nothing to 20 mm a year over the past two decades. Sinking land makes it worse in places such as the Sacramento–San Joaquin Delta and rivers along the Gulf Coast. Talke&rsquo;s warning is that flooding is not a gentle slope: &ldquo;a few inches can make the difference between flooding or not flooding.&rdquo;</p>
+<h3>Why it caught my eye</h3>
+<p>We picture sea-level rise as a beach getting shorter. This is the sea arriving by the back door, up rivers and through deltas, in towns that don&rsquo;t think of themselves as coastal at all. In the book, the Bulwark is a system of gates, locks and pumps for exactly this reason. Water doesn&rsquo;t respect the line on the map where the coast is supposed to stop.</p>
+<h2>Fat, made to order</h2>
+<p>Melt&amp;Marble, a biotech company from Gothenburg, has run its fat-making process in a 75,000-litre fermenter at a European contract manufacturer. It engineers yeast to produce fats with a chosen make-up, instead of pressing them out of crops. It says the yields at that size matched what it got in the lab, the step where a lot of food technology stumbles. In 2024 its production scale was a single cubic metre.</p>
+<p>Its first product is a skincare ingredient, which has started shipping to customers. A food fat aimed at replacing tropical fats in bakery, confectionery and plant-based foods is still in development, and the company is aiming for multi-tonne supply in 2027.</p>
+<h3>Why it caught my eye</h3>
+<p>The Delta&rsquo;s food comes from industrial chemistry, run by Axiom Chemical Synthesis and dispensed as gel. What struck me is how ordinary that future already sounds: titres, yields, contract manufacturers, a fat designed on a computer and grown in a tank. Nobody is making ration bars yet, but the plumbing for designing a calorie from scratch is being built, one fermenter at a time.</p>
+<h2>A shortfall in the breadbasket</h2>
+<p>Pakistan is one of the world&rsquo;s big wheat growers, and this year it harvested more than the last. Al Jazeera reports that it still isn&rsquo;t enough. The 2026 crop came in at about 29.6 million tonnes, short of the more than 31 million the country eats. The government has raised the import quota for private buyers from one million to two and a half million tonnes, but by early December only about 360,000 tonnes had arrived. A 20 kg bag of flour cost around 53% more than a year earlier, and public wheat stocks are at roughly a quarter of their historical peak.</p>
+<p>As part of an IMF programme, the country is moving wheat buying from the state to the open market. Economists and farmers&rsquo; groups quoted in the piece point to that sudden switch, poor returns that put farmers off planting, and imports that came late.</p>
+<h3>Why it caught my eye</h3>
+<p>Behind the Bulwark, the Council rations every gram, and real food is so scarce that the Verdant Exchange licenses it. Pakistan is a reminder of how fine the margins are even in a country that farms: a couple of million tonnes, a slow ship, a change in who keeps the reserve, and the price of bread jumps by half.</p>
+<hr />
+<p>That&rsquo;s it for this week. If you spot a story that belongs here, send it my way on <a href="https://www.instagram.com/hamish.c.rannoch/">Instagram</a>, and if you&rsquo;d like to see what happens behind the wall, Book One, <em>The Rise of the Covenant</em>, is out now.</p>
+      </div>
+      <aside class="sources">
+        <h2>Sources</h2>
+        <ol>
+          <li>Eos: <a href="https://eos.org/articles/the-effects-of-sea-level-rise-can-travel-far-inland-study-finds" target="_blank" rel="noopener">The Effects of Sea Level Rise Can Travel Far Inland, Study Finds (11 December 2026)</a></li>
+          <li>FoodBev Media: <a href="https://www.foodbev.com/news/melt-marble-scales-precision-fermented-fats-production-to-75-000-litres" target="_blank" rel="noopener">Melt&amp;Marble scales precision-fermented fats production to 75,000 litres (11 December 2026)</a></li>
+          <li>vegconomist: <a href="https://vegconomist.com/manufacturing-technology/meltmarble-reaches-75000-litre-fermentation-scale-first-marble7-orders-ship/" target="_blank" rel="noopener">Melt&amp;Marble Reaches 75,000-Litre Fermentation Scale as First Marble7 Orders Ship (8 December 2026)</a></li>
+          <li>Al Jazeera: <a href="https://aljazeera.com/news/2026/12/9/why-pakistan-is-battling-a-wheat-crisis-despite-being-a-major-producer" target="_blank" rel="noopener">Why Pakistan is battling a wheat crisis despite being a major producer (9 December 2026)</a></li>
+        </ol>
+      </aside>
+    </article>
+    <section class="post-cta">
+      <p>The world behind the wall is fiction. <em>The Rise of the Covenant</em>, Book One of The Drowned Concordat, is out now on Kindle.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HJLRN48X" target="_blank" rel="noopener">Buy Book One</a>
+        <a class="btn btn-ghost" href="/dispatches/">More Dispatches</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-mark">Hamish C. Rannoch — The Drowned Concordat</div>
+    <div class="socials">
+      <a href="/dispatches/feed.xml">RSS</a>
+      <a href="https://www.instagram.com/hamish.c.rannoch/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@hamish.c.rannoch" target="_blank" rel="noopener">TikTok</a>
+      <a href="mailto:hamish.c.rannoch@gmail.com">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
