@@ -55,7 +55,7 @@ nav a { white-space: nowrap; }
   border: 1px solid var(--line); border-radius: 4px; overflow: hidden; text-decoration: none; color: inherit;
   transition: transform 0.35s ease, border-color 0.35s ease; }
 .post-card:hover { transform: translateY(-6px); border-color: rgba(127,216,255,0.4); }
-.post-card img { width: 100%; height: 100%; min-height: 200px; object-fit: cover; display: block; }
+.post-card img { width: 100%; height: 100%; min-height: 200px; object-fit: cover; display: block; contain: size; }
 .post-card .body { padding: 28px 30px; }
 .post-card time, .post-meta time { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
 .post-card h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.8rem; line-height: 1.15; margin-top: 10px; }
@@ -137,6 +137,15 @@ footer { padding: 60px 6vw 40px; display: flex; justify-content: space-between; 
       <a class="feed-link" href="/dispatches/feed.xml">Follow by RSS</a>
     </section>
     <div class="post-list">
+      <a class="post-card" href="/dispatches/busy-gates-and-fields-turning-to-marsh">
+        <img src="/images/world/delta-street.jpg" alt="Drones and searchlights over a dark street, a train passing overhead and slogans on giant screens" loading="lazy" width="640" height="360">
+        <div class="body">
+          <time datetime="2026-12-29">29 December 2026</time>
+          <h2>Busy gates in Venice, and fields giving way to marsh</h2>
+          <p>Venice raises its flood gates again and again as the high water keeps coming, rising seas turn farmland into marsh along America&#x27;s east coast, and Britain plans to grow more of its own food. Three real stories from the week.</p>
+          <span class="more">Read the dispatch →</span>
+        </div>
+      </a>
       <a class="post-card" href="/dispatches/faster-seas-and-wagyu-for-dogs">
         <img src="/images/world/delta-terraces.jpg" alt="A dense, layered city of towers, terraces and suspended walkways under a smoky sky" loading="lazy" width="640" height="360">
         <div class="body">

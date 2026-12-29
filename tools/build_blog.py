@@ -119,7 +119,7 @@ nav a { white-space: nowrap; }
   border: 1px solid var(--line); border-radius: 4px; overflow: hidden; text-decoration: none; color: inherit;
   transition: transform 0.35s ease, border-color 0.35s ease; }
 .post-card:hover { transform: translateY(-6px); border-color: rgba(127,216,255,0.4); }
-.post-card img { width: 100%; height: 100%; min-height: 200px; object-fit: cover; display: block; }
+.post-card img { width: 100%; height: 100%; min-height: 200px; object-fit: cover; display: block; contain: size; }
 .post-card .body { padding: 28px 30px; }
 .post-card time, .post-meta time { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
 .post-card h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.8rem; line-height: 1.15; margin-top: 10px; }
