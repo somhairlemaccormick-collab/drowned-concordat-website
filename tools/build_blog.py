@@ -40,7 +40,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 POSTS = ROOT / "posts"
 OUT = ROOT / "dispatches"
 SITE = "https://thedrownedconcordat.com"
-AMAZON = "https://www.amazon.com/dp/B0HJLRN48X"
+AMAZON = "https://www.amazon.co.uk/dp/B0HJLPKZL4"
 
 
 def parse(path):
@@ -186,6 +186,7 @@ NAV = """  <header>
       <a href="/books#novellas">Novellas</a>
       <a href="/cast">Cast &amp; Factions</a>
       <a href="/world">The World</a>
+      <a href="/map">Map</a>
       <a href="/dispatches/" aria-current="page">Dispatches</a>
       <a href="/#about">About</a>
       <a class="nav-buy" href="{amazon}" target="_blank" rel="noopener">Buy Book One</a>
@@ -347,7 +348,8 @@ def build():
 
 
 # Main pages for the sitemap: (path, file it is served from)
-MAIN_PAGES = [("/", "index.html"), ("/books", "books.html"), ("/world", "world.html"), ("/cast", "cast.html")]
+MAIN_PAGES = [("/", "index.html"), ("/books", "books.html"), ("/world", "world.html"), ("/cast", "cast.html"),
+              ("/map/", "map/index.html"), ("/globe/", "globe/index.html")]
 
 
 def write_sitemap(posts):
