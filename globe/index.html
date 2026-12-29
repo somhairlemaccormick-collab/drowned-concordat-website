@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<base href="/globe/">
+<meta name="description" content="Spin the globe to explore ocean heat, sea ice, shipping routes and fourteen true stories about people and the sea.">
+<link rel="canonical" href="https://thedrownedconcordat.com/globe/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Before the Bulwark: interactive globe">
+<meta property="og:description" content="Spin the globe to explore ocean heat, sea ice, shipping routes and fourteen true stories about people and the sea.">
+<meta property="og:url" content="https://thedrownedconcordat.com/globe/">
+<title>Before the Bulwark globe</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#05060a;--panel:#0d1c32;--line:#29415f;--ink:#e8e6df;--soft:#a9bdd5;--amber:#d9a86c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Mulish,"Avenir Next",Avenir,sans-serif;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:100%}
+#stage{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#10243f,#040a14 75%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header{position:absolute;left:24px;top:20px;right:80px;pointer-events:none}
+h1{margin:0;font-size:clamp(24px,3vw,38px);line-height:1.05;font-weight:800}
+header p{margin:6px 0 0;color:var(--soft);max-width:34ch}
+button,a.btn{font:600 16px/1.2 Mulish,sans-serif;color:var(--ink);background:#14294a;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:9px 14px;cursor:pointer}
+button:hover{background:#1c3761}
+button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#0a1526}
+:focus-visible{outline:3px solid #9fd6ff;outline-offset:2px}
+#zoom{position:absolute;right:16px;top:20px;display:grid;gap:6px}
+#zoom button{width:44px;padding:0;font-size:22px}
+#layer{position:absolute;left:24px;bottom:20px;width:min(430px,calc(100% - 48px));background:rgba(9,20,37,.92);border:1px solid var(--line);border-radius:12px;padding:14px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+#layer h2{margin:12px 0 2px;font-size:20px;line-height:1.2}
+#layer p{margin:0 0 10px;color:var(--soft);font-size:15px}
+#layer small,.src{display:block;font-size:13px;color:var(--soft);line-height:1.4}
+#ramp{height:10px;border-radius:5px;margin:10px 0 2px;background:linear-gradient(90deg,#3d8fd6,#2a5f93 25%,#12294a 45%,#12294a 55%,#f0c44c 68%,#ee7a2c 82%,#c8251c)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+input[type=range]{width:100%;height:44px;accent-color:var(--amber);margin:0}
+aside{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:20px}
+aside h2{margin:0 0 4px;font-size:24px;line-height:1.15}
+aside>p,#story p{margin:0 0 14px}
+.list{list-style:none;margin:14px 0 0;padding:0}
+.list button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:11px 2px}
+.list button:hover{background:#14294a}
+.list span{font-weight:400;font-size:14px;color:var(--soft)}
+.list b{color:var(--amber);font-weight:800}
+.big{font-size:56px;line-height:1;font-weight:800;color:var(--amber);margin:18px 0 4px}
+.lab{font-weight:600;margin:0 0 14px}
+.film{border-block:1px solid var(--line);padding:14px 0;margin:0 0 14px}
+.film strong{display:block;margin-bottom:8px;line-height:1.3}
+a.btn{display:inline-block;background:var(--amber);border-color:var(--amber);color:#0a1526;text-decoration:none}
+a{color:#9fd6ff}
+.nav{display:flex;gap:6px;margin-bottom:18px}.nav button:first-child{margin-right:auto}
+footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);pointer-events:none}
+[hidden]{display:none!important}
+@media(max-width:859px){html,body{height:auto}main{display:block;height:auto}
+#stage{height:auto;overflow:visible}#globe{height:min(56vh,480px);position:relative}
+#layer{position:relative;left:0;bottom:0;width:auto;margin:0 16px 16px}
+body.open #layer{display:none}header{left:16px;top:14px}header p{display:none}#zoom{right:12px;top:12px}
+aside{border-left:0;border-top:1px solid var(--line);padding:20px 16px}}
+
+.site{display:flex;justify-content:space-between;align-items:center;gap:14px 24px;padding:20px 6vw;border-bottom:1px solid rgba(255,255,255,.08);background:#05060a}
+.site .pen-name{font:italic 400 1rem/1.4 'Cormorant Garamond',serif;letter-spacing:.08em;color:#8b8f9c;white-space:nowrap}
+.site nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 28px}
+.site nav a{color:#8b8f9c;text-decoration:none;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;transition:color .25s ease}
+.site nav a:hover,.site nav a[aria-current],.site nav a.nav-buy{color:#7fd8ff}.site nav a.nav-buy{font-weight:600}
+body,button{font-family:'Space Grotesk',sans-serif}b,strong,button{font-weight:600}
+h1,h2{font-family:'Cormorant Garamond',serif!important;font-weight:500!important;letter-spacing:.01em}
+h1{font-size:clamp(30px,3.4vw,46px)!important;line-height:1!important}h2{font-size:32px!important;line-height:1.05!important}
+:focus-visible{outline-color:#7fd8ff!important}
+@media(min-width:861px){html,body{height:100%}body{display:flex;flex-direction:column;height:100dvh}main{flex:1;min-height:0;width:100%;height:auto!important}}
+@media(max-width:860px){.site{flex-wrap:wrap;padding:20px 16px}.site nav{justify-content:flex-start;gap:10px 18px}}
+:root{--bg:#05060a;--panel:#0b0e16;--line:#2a3040;--ink:#e8e6df;--soft:#a3a8b5;--amber:#d9a86c}
+#stage{background:radial-gradient(circle at 50% 45%,#0f1a2b,#05060a 75%)}
+button,a.btn{font-family:'Space Grotesk',sans-serif;border-radius:2px;background:#111622}button:hover,.list button:hover{background:#1a2130}
+.list button{background:none}button[aria-pressed=true],a.btn{background:#7fd8ff;border-color:#7fd8ff;color:#05060a}a{color:#7fd8ff}
+#layer{background:rgba(11,14,22,.94);border-radius:2px}#layer h2{font-size:26px!important}.big{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:64px}.list b{font-weight:600}
+</style></head><body><div class="site">
+    <a class='pen-name' href='/' style='text-decoration:none;'>Hamish C. Rannoch</a>
+    <nav>
+      <a href='/'>Home</a>
+      <a href='/books'>The Series</a>
+      <a href='/books#novellas'>Novellas</a>
+      <a href='/cast'>Cast &amp; Factions</a>
+      <a href='/world' aria-current="true">The World</a>
+      <a href='/map'>Map</a>
+      <a href='/dispatches/'>Dispatches</a>
+      <a href='/#about'>About</a>
+      <a class="nav-buy" href="https://www.amazon.co.uk/dp/B0HJLPKZL4" target="_blank" rel="noopener">Buy Book One</a>
+    </nav>
+  </div><main>
+<section id="stage" aria-label="Interactive globe">
+<div id="globe"><canvas id="c" tabindex="0" role="img" aria-label="Globe. Drag to spin, scroll or pinch to zoom, arrow keys to turn. Every place is also listed in the story list."></canvas><div id="load">Loading the globe</div></div>
+<header><h1>Before the Bulwark</h1><p>Spin the globe. Every marker is a true story about people and the sea.</p></header>
+<div id="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button></div>
+<div id="layer"><div class="row" id="tabs"></div><h2 id="lt"></h2><p id="lp"></p><div id="ctl"></div><small id="ls"></small></div>
+</section>
+<aside><div id="list"><h2>Fourteen places</h2><p>Pick one to fly there.</p><ul class="list" id="ul"></ul>
+<footer><a href="/">The Drowned Concordat</a><br>A series by Hamish C. Rannoch, who writes <a href="https://www.amazon.co.uk/dp/B0HJLPKZL4">The Drowned Concordat</a> novels. The stories here are fact; the novels are fiction.</footer></div>
+<div id="story" hidden></div></aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('c'),cx2=cv.getContext('2d');
+// id, name, area, [lon,lat], zoom, layer, big figure, its label, text, film title, YouTube id, public from (UTC), sources
+const S=[["chimbote","Chimbote","Peru",[-78.59,-9.08],1.5,"heat","470,000 t","landed, from a quota of 1.785 million tonnes","El Niño’s warm water drove the anchovy deep and scattered them. The first season of 2026 landed about a quarter of its quota, so in October Peru cancelled the second one outright. The industry puts the cost at up to three billion dollars in lost exports.","One of the Strongest El Niños on Record Is About to Peak","ZK2T3fV1q_o","2026-12-19","Peru’s Ministry of Production; National Fisheries Society (industry estimate)"],["felixstowe","Felixstowe","England",[1.33,51.95],5,"ships","3 weeks","from China to Suffolk, over the top of Russia","In October 2025 the Istanbul Bridge reached Felixstowe through the Arctic instead of the Suez Canal. The route is about a quarter shorter, but it is open for only about nine weeks a year, and ships often go home empty.","A film on this story","fC-oRxX6s9w","2027-01-02","gCaptain; Centre for High North Logistics; Bellona"],["zeeland","Oude-Tonge","Netherlands",[4.21,51.69],7,"","1,836","people killed in the Netherlands in one night","On 31 January 1953 the storm warning went out on the radio, then the stations closed at midnight. While the radio was off, the sea came in. In Oude-Tonge alone, 305 people died. Another 307 were killed in England.","A film on this story","bg2QaB-g9nI","2027-01-09","KNMI; Weeronline; Met Office"],["eastern-scheldt","Eastern Scheldt","Netherlands",[3.69,51.62],8,"","62 gates","in a flood barrier built to stay open","The Dutch planned to close this estuary with a dam, then changed their minds halfway. The barrier they built instead stands open almost every day of the year, and shuts when the sea is due to rise three metres.","A film on this story","wKN_ZXOgSi8","2027-01-16","Rijkswaterstaat"],["fairbourne","Fairbourne","Wales",[-4.05,52.7],7,"","2054","when a forty-year plan to defend the village runs out","More than four hundred homes sit on flat land between the sea and an estuary. In 2014 the authorities set out to defend them for forty years. Residents have fought the label “Britain’s first climate refugees”.","A film on this story","psOs5Kmv3Jg","2027-01-23","Natural Resources Wales; ITV"],["thwaites","Thwaites Glacier","Antarctica",[-106.75,-75.5],1.7,"","65 cm","of sea-level rise held in one glacier","Its basin is bigger than England, Wales and Northern Ireland together. It already loses about fifty billion tonnes of ice a year, and it helps hold back ice worth roughly three metres more.","A film on this story","2PGo0Rye8ww","2027-01-27","International Thwaites Glacier Collaboration"],["north-sea-dam","North Sea dam","Proposal only",[1.2,60.2],3.4,"","637 km","of dam, in water up to 321 metres deep","In 2020 two oceanographers drew a pair of dams that would seal off the North Sea and protect fifteen countries. They put the cost at €250 to €500 billion. The dashed lines show roughly where the dams would go.","A film on this story","TFZ6y4FkkrU","2027-02-03","Groeskamp and Kjellsson, 2020; NIOZ"],["hemsby","Hemsby","England",[1.7,52.7],8,"","41 homes","lost in twelve months","They went to erosion, not to a flood. In one winter this Norfolk village lost about half the ground it was expected to lose over the next thirty years.","A film on this story","K2fPpPZrpb8","2027-02-10","Great Yarmouth Borough Council, via ITV Anglia and Hello Radio"],["thames-barrier","Thames Barrier","London",[0.04,51.5],8,"","2030","the end of its original design life","With its walls, it protects 1.42 million people. The official plan now says it can last until 2070, as long as London does three difficult things on time.","A film on this story","wlIePR6JfG8","2027-02-17","Environment Agency, 2024; Thames Estuary 2100"],["norfolk-virginia","Norfolk","Virginia, USA",[-76.29,36.85],3,"","$6.1 bn","the new estimate, up from $2.6 billion","The plan wraps a floodwall around downtown. South of the river the sums said a wall would cost more than the homes behind it, so those streets were left outside.","A film on this story","FZEPhe6Ig28","2027-02-24","WHRO; Virginian-Pilot, March 2026"],["isle-de-jean-charles","Isle de Jean Charles","Louisiana, USA",[-90.48,29.39],3.4,"","98%","of the island is gone","It once covered 22,000 acres and is down to about 320. The US government spent $48 million moving people to higher ground. Asked what she would tell others thinking of moving, one of them said: don’t do it.","A film on this story","WBNH4UWpx1U","2027-03-03","ABC News; New York Times, 2026"],["nieuwerkerk","Nieuwerkerk aan den IJssel","Netherlands",[4.61,51.97],8,"","15 m","the hole in the dike","On 1 February 1953 a skipper was ordered to steer his ship into the gap. Behind the dike lay some of the lowest land in the country, where more than a million people live.","A film on this story","qJhpY-EvM_A","2027-03-10","Watersnoodmuseum; Canon van Nederland"],["tuvalu","Funafuti","Tuvalu",[179.19,-8.52],1.7,"","11,225","names entered for 280 places a year in Australia","That is more names than the 10,643 people counted in Tuvalu, because Tuvaluans living abroad can enter too. The islands average about two metres above the sea.","A film on this story","ymfV5xPPbA0","2027-03-17","Australian Home Affairs, June 2026; Tuvalu census 2022"],["lowestoft","Lowestoft","England",[1.75,52.47],8,"","1.98 m","above the expected high tide","At half past ten on 5 December 2013 the sea stood nearly two metres higher than it should have. It was in the shops on London Road South, and in people’s homes.","A film on this story","DJZ2Tyf1RG8","2027-03-24","Wadey and others, 2015; Lowestoft Journal"]].map(a=>({id:a[0],name:a[1],area:a[2],ll:a[3],z:a[4],layer:a[5],big:a[6],lab:a[7],text:a[8],film:a[9],yt:a[10],at:new Date(a[11]+'T17:00:00Z'),src:a[12]}));
+const EXT={1980:7.67,1990:6.14,2000:6.25,2007:4.27,2012:3.57,2020:4.00,2026:4.81},YRS=Object.keys(EXT);
+const L={
+ heat:{tab:'Ocean heat',view:[-140,5,1],src:'NOAA ERSSTv5, November averages against the 1991–2020 normal. The box is the Niño 3.4 region, averaged from this map’s own data. Official indices are worked out differently and can be lower.'},
+ ice:{tab:'Sea ice',view:[-20,78,1.25],src:'NSIDC, September average extent. Satellite records begin in 1979, when it was 7.05 million km².'},
+ ships:{tab:'Ship routes',view:[75,48,1],src:'Routes are schematic, not ship tracks. Distances for Shanghai to Rotterdam: Port Economics; Carbone 4. Ice: NSIDC, September 2026.'}};
+const HEAT={'1997-11':['November 1997','+2.4 °C'],'2015-11':['November 2015','+2.7 °C'],'2026-11':['November 2026','+3.3 °C']};
+let v={lon:-140,lat:5,k:1},layer='heat',month='2026-11',yi=6,sel=null,W=0,H=0,cx=0,cy=0,base=1,dpr=1,moving=false,anim=0,D={},hits=[];
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+const mk=(t,p,txt)=>{const e=document.createElement(t);Object.assign(e,p||{});if(txt!=null)e.textContent=txt;return e};
+
+// ---- routes, same waypoints as the film ----
+const SH=[121.5,31.2],RO=[4.1,51.95],TOP=[SH,[122.5,28],[119.8,24],[114,15],[107.5,6],[104,1.3],[98,5.5],[88,5.8],[80.5,5.5]];
+const SUEZ=[...TOP,[66,11.5],[52,12.8],[43.4,12.6],[38.5,20],[33.7,27.3],[32.5,29.9],[32.3,31.4],[24,34],[12,37.4],[-1,36.5],[-5.7,35.9],[-9.6,37.5],[-10.2,43.5],[-5.5,48.6],[-1,50.2],[1.6,51.1],RO];
+const CAPE=[...TOP,[65,-15],[40,-32],[20,-36.2],[12,-28],[6,-15],[-8,2],[-19,14],[-17.5,28.5],[-11,37],[-10.2,43.5],[-5.5,48.6],[-1,50.2],[1.6,51.1],RO];
+const NSR=[SH,[124,33],[129.4,34.6],[134,39],[140.5,44.5],[141.8,45.8],[146,47],[155,49.8],[163,55.5],[172,61.3],[-172,64.6],[-169,66],[-171,68.5],[180,70.3],[166,70.9],[155,72.1],[146,72.8],[135,74.3],[118,76.6],[104.5,77.8],[95,77],[82,75.3],[70,72.8],[62,71],[58,70.4],[50,70.3],[40,70.6],[28,71.6],[17,70.5],[12,67.8],[6.5,63.5],[4,60],[3.4,56.5],[2.6,53.5],RO];
+const DAMS=[[[-4.77,48.42],[-5.2,49.96]],[[-3.07,58.64],[-2.95,58.95],[-2.75,59.3],[-1.62,59.55],[-1.28,59.86],[-.95,60.55],[1.5,60.75],[4.95,60.75]]];
+const line=c=>({type:'LineString',coordinates:c});
+
+function proj(){return d3.geoOrthographic().scale(base*v.k).translate([cx,cy]).rotate([-v.lon,-v.lat]).clipAngle(90).precision(.4)}
+const seen=ll=>d3.geoDistance(ll,[v.lon,v.lat])<1.5;
+
+// ---- heat, sampled per screen block ----
+const off=document.createElement('canvas'),ox=off.getContext('2d');
+const RAMP=[[-4,61,143,214,235],[-2,48,112,170,190],[-.6,30,70,115,60],[0,18,41,74,0],[.6,190,160,80,70],[1.5,240,196,76,215],[2.5,238,122,44,235],[4,200,37,28,250],[7,140,10,30,255]];
+const LUT=Array.from({length:121},(_,i)=>{const t=i/10-5;let j=0;while(j<RAMP.length-2&&RAMP[j+1][0]<t)j++;const a=RAMP[j],b=RAMP[j+1],f=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0])));return[1,2,3,4].map(n=>a[n]+(b[n]-a[n])*f)});
+function heat(R){
+ const st=moving?5:3,w=Math.ceil(W/st),h=Math.ceil(H/st),im=ox.createImageData(off.width=w,off.height=h),d=im.data,g=D.heat.months[month];
+ const p0=v.lat*Math.PI/180,sp=Math.sin(p0),cp=Math.cos(p0),deg=180/Math.PI;
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+  const x=((i+.5)*st-cx)/R,y=(cy-(j+.5)*st)/R,r=x*x+y*y;if(r>=1)continue;
+  const z=Math.sqrt(1-r),la=Math.asin(z*sp+y*cp)*deg,lo=((v.lon+Math.atan2(x,z*cp-y*sp)*deg)%360+360)%360;
+  const fy=(88-la)/2,fx=lo/2,y0=Math.floor(fy),x0=Math.floor(fx);let s=0,q=0;
+  for(let a=0;a<2;a++)for(let b=0;b<2;b++){const yy=y0+a;if(yy<0||yy>88)continue;const t=g[yy*180+(x0+b)%180];if(t==null)continue;const k=(a?fy-y0:1-fy+y0)*(b?fx-x0:1-fx+x0);s+=t*k;q+=k}
+  if(q<.02)continue;const c=LUT[Math.max(0,Math.min(120,Math.round(s/q+50)))],n=(j*w+i)*4;d[n]=c[0];d[n+1]=c[1];d[n+2]=c[2];d[n+3]=c[3]}
+ ox.putImageData(im,0,0);cx2.imageSmoothingEnabled=true;cx2.drawImage(off,0,0,w*st,h*st)}
+
+function draw(){
+ if(!D.land||!W)return;const c=cx2,P=proj(),R=base*v.k,path=d3.geoPath(P,c),put=(o,f,s,lw)=>{c.beginPath();path(o);if(f){c.fillStyle=f;c.fill('evenodd')}if(s){c.strokeStyle=s;c.lineWidth=lw||1;c.stroke()}};
+ c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+ let g=c.createRadialGradient(cx,cy,R*.97,cx,cy,R*1.13);g.addColorStop(0,'rgba(130,185,240,.4)');g.addColorStop(1,'rgba(130,185,240,0)');c.fillStyle=g;c.beginPath();c.arc(cx,cy,R*1.13,0,7);c.fill();
+ g=c.createRadialGradient(cx-R*.3,cy-R*.35,R*.1,cx,cy,R);g.addColorStop(0,'#17355e');g.addColorStop(1,'#081628');c.beginPath();c.arc(cx,cy,R,0,7);c.fillStyle=g;c.fill();
+ if(layer=='heat')heat(R);
+ put(d3.geoGraticule10(),0,'rgba(160,190,225,.1)');
+ if(layer!='heat'){if(layer=='ice')put(D.ice[YRS[yi]],'#eaf5ff');else put(D.ice[2026],'rgba(234,245,255,.85)')}
+ put(moving?D.low:D.land,'#3a5273','#86a5c9',.8);
+ if(layer=='ice'&&yi>0){c.setLineDash([6,5]);put(D.ice[1980],0,'#d9a86c',1.8);c.setLineDash([])}
+ if(layer=='ships')[[CAPE,'#8fa6c2'],[SUEZ,'#6fc0ff'],[NSR,'#d9a86c']].forEach(([r,k])=>put(line(r),0,k,3));
+ if(layer=='heat')put({type:'Polygon',coordinates:[[...d3.range(-170,-119,5).map(x=>[x,5]),...d3.range(-120,-171,-5).map(x=>[x,-5]),[-170,5]]]},0,'#fff',1.6);
+ if(sel&&sel.id=='north-sea-dam'){c.setLineDash([7,5]);DAMS.forEach(l=>put(line(l),0,'#d9a86c',3.5));c.setLineDash([])}
+ g=c.createRadialGradient(cx,cy,R*.6,cx,cy,R);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.36)');c.beginPath();c.arc(cx,cy,R,0,7);c.fillStyle=g;c.fill();
+ // markers: nearby ones merge until you zoom in
+ hits=[];for(const s of S){if(!seen(s.ll))continue;const q=P(s.ll);if(!q||q[0]<-20||q[0]>W+20||q[1]<-20||q[1]>H+20)continue;
+  const near=s!==sel&&hits.find(h=>h.s[0]!==sel&&Math.hypot(h.x-q[0],h.y-q[1])<30);if(near)near.s.push(s);else hits.push({x:q[0],y:q[1],s:[s]})}
+ c.textBaseline='middle';const boxes=[];
+ hits.sort((a,b)=>(b.s[0]===sel)-(a.s[0]===sel)).forEach(h=>{const on=h.s[0]===sel,n=h.s.length,r=n>1?14:on?10:7;c.beginPath();c.arc(h.x,h.y,r,0,7);c.fillStyle=on?'#fff':'#d9a86c';c.fill();c.lineWidth=2.5;c.strokeStyle=on?'#d9a86c':'#05060a';c.stroke();
+  if(n>1){c.fillStyle='#05060a';c.font='600 15px "Space Grotesk",sans-serif';c.textAlign='center';c.fillText(n,h.x,h.y+1)}});
+ hits.forEach(h=>{const on=h.s[0]===sel,n=h.s.length,r=n>1?14:on?10:7;
+  const t=n>1?(h.s.every(s=>s.ll[0]>-6&&s.ll[0]<6&&s.ll[1]>50)?'Around the North Sea':h.s[0].area.replace(/^.*, /,'')):h.s[0].name;c.font='600 14px "Space Grotesk",sans-serif';const w=c.measureText(t).width+14,L0=h.x+r+w+6>W;const x=L0?h.x-r-6-w:h.x+r+6,b=[x,h.y-12,w,24];
+  if(hits.some(o=>o!==h&&o.x>b[0]-10&&o.x<b[0]+b[2]+10&&Math.abs(o.y-h.y)<24)||boxes.some(o=>o[0]<b[0]+b[2]&&b[0]<o[0]+o[2]&&o[1]<b[1]+24&&b[1]<o[1]+24))return;boxes.push(b);
+  c.fillStyle='rgba(5,6,10,.86)';c.beginPath();c.roundRect(...b,6);c.fill();c.fillStyle='#e8e6df';c.textAlign='left';c.fillText(t,x+7,h.y+1)});
+}
+let raf=0;const paint=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+let rest=0;const settle=()=>{moving=true;clearTimeout(rest);rest=setTimeout(()=>{moving=false;paint()},140);paint()};
+const clampK=k=>Math.max(.8,Math.min(14,k));
+function fly(lon,lat,k){cancelAnimationFrame(anim);const a={...v},f=d3.geoInterpolate([a.lon,a.lat],[lon,lat]),T=still.matches?1:1300,t0=performance.now();
+ const step=t=>{const u=Math.min(1,(t-t0)/T),e=u<.5?4*u**3:1-(2-2*u)**3/2,p=f(e),dip=1-.35*Math.sin(Math.PI*e)*Math.min(1,d3.geoDistance([a.lon,a.lat],[lon,lat]));v={lon:p[0],lat:p[1],k:Math.exp(Math.log(a.k)+(Math.log(k)-Math.log(a.k))*e)*dip};settle();if(u<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+function size(){const b=$('globe').getBoundingClientRect(),wide=innerWidth>859;const s=wide?$('stage').getBoundingClientRect():b;W=s.width;H=s.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cx=W/2;cy=wide?H*.47:H*.54;base=Math.min(W*.46,H*(wide?.42:.43));paint()}
+const ro=new ResizeObserver(size);ro.observe($('stage'));
+
+function setLayer(n,go){layer=n;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==n));$('ls').textContent=L[n].src;const c=$('ctl');c.replaceChildren();
+ if(n=='heat'){const r=mk('div',{className:'row',id:'months'});for(const m in HEAT){const b=mk('button',{},HEAT[m][0].slice(9));b.onclick=()=>{month=m;up()};b.dataset.m=m;r.append(b)}
+  const e=mk('div',{className:'ends'});e.append(mk('span',{},'4 °C cooler'),mk('span',{},'Normal'),mk('span',{},'4 °C hotter'));c.append(r,mk('div',{id:'ramp'}),e);
+  const up=()=>{r.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==month));$('lt').textContent=HEAT[month][1]+' in the Pacific box';$('lp').textContent=HEAT[month][0]+(month=='2026-11'?': hotter there than in the same month of the 1997 or 2015 El Niño.':', one of the big El Niños of the past.');paint()};up()}
+ if(n=='ice'){const i=mk('input',{type:'range',id:'year',min:0,max:6,step:1,value:yi});i.setAttribute('aria-label','Year');const e=mk('div',{className:'ends'});YRS.forEach(y=>e.append(mk('span',{},y)));c.append(i,e);
+  const up=()=>{yi=+i.value;const y=YRS[yi];i.setAttribute('aria-valuetext',y);$('lt').textContent=y+': '+EXT[y].toFixed(1)+' million km²';$('lp').textContent=yi?Math.round((1-EXT[y]/EXT[1980])*100)+'% less than in 1980. The dashed line is the 1980 edge.':'Drag the slider to watch the summer ice pull back.';paint()};i.oninput=up;up()}
+ if(n=='ships'){$('lt').textContent='A quarter shorter, over the top';$('lp').textContent='Shanghai to Rotterdam in nautical miles.';const M=[['Arctic',8000,'#d9a86c'],['Suez',10600,'#6fc0ff'],['Around Africa',13800,'#8fa6c2']];M.forEach(([t,d,k])=>{const r=mk('div');r.style.cssText='margin:0 0 8px;font-size:15px';const e=mk('div',{className:'ends'});e.style.cssText='font-size:15px;color:inherit';e.append(mk('span',{},t),mk('span',{},'about '+d.toLocaleString('en-GB')));const b=mk('div');b.style.cssText=`height:8px;border-radius:4px;background:${k};width:${d/138}%`;r.append(e,b);c.append(r)})}
+ if(go)fly(...L[n].view);paint()}
+for(const n in L){const b=mk('button',{},L[n].tab);b.dataset.l=n;b.onclick=()=>{setLayer(n,true)};$('tabs').append(b)}
+
+const day=d=>d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/London'});
+S.forEach(s=>{const li=mk('li'),b=mk('button',{id:'go-'+s.id});b.append(mk('div',{},s.name),mk('b',{},s.big),mk('span',{},s.area));b.onclick=()=>open(s);li.append(b);$('ul').append(li)});
+function open(s,quiet){sel=s;document.body.classList.toggle('open',!!s);$('list').hidden=!!s;$('story').hidden=!s;
+ if(!s){try{history.replaceState(null,'','#')}catch(e){}paint();return}
+ try{history.replaceState(null,'','#'+s.id)}catch(e){}
+ const n=mk('div',{className:'nav'}),i=S.indexOf(s),bk=mk('button',{id:'back'},'All places'),p=mk('button',{},'Previous'),x=mk('button',{},'Next');bk.onclick=()=>{open(null);$('go-'+s.id).focus()};p.onclick=()=>open(S[(i+13)%14]);x.onclick=()=>open(S[(i+1)%14]);n.append(bk,p,x);
+ const f=mk('div',{className:'film'});f.append(mk('strong',{},s.film));
+ if(Date.now()>=s.at)f.append(mk('a',{className:'btn',href:'https://youtu.be/'+s.yt,target:'_blank',rel:'noopener'},'Watch the film'));else f.append(mk('span',{},'Coming soon'));
+ $('story').replaceChildren(n,mk('h2',{},s.name),mk('div',{className:'src'},s.area),mk('div',{className:'big'},s.big),mk('p',{className:'lab'},s.lab),mk('p',{},s.text),f,mk('small',{className:'src'},'Sources: '+s.src));
+ document.querySelector('aside').scrollTop=0;if(s.layer&&s.layer!=layer)setLayer(s.layer);if(!quiet&&innerWidth<860)$('stage').scrollIntoView({behavior:still.matches?'auto':'smooth'});fly(s.ll[0],s.ll[1],s.z)}
+
+// ---- drag, pinch, wheel, keys ----
+const pt=new Map();let gap=0,moved=0;const xy=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+cv.onpointerdown=e=>{cancelAnimationFrame(anim);cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,xy(e));if(pt.size==1)moved=0;gap=0};
+cv.onpointermove=e=>{const q=xy(e);if(!pt.has(e.pointerId)){cv.style.cursor=hits.some(h=>Math.hypot(h.x-q[0],h.y-q[1])<18)?'pointer':'';return}
+ const o=pt.get(e.pointerId);pt.set(e.pointerId,q);const dx=q[0]-o[0],dy=q[1]-o[1];moved+=Math.abs(dx)+Math.abs(dy);
+ if(pt.size==2){const[a,b]=[...pt.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)v.k=clampK(v.k*g/gap);gap=g}
+ else{const s=57.3/(base*v.k);v.lon-=dx*s/Math.max(.35,Math.cos(v.lat*Math.PI/180));v.lat=Math.max(-89,Math.min(89,v.lat+dy*s))}settle()};
+cv.onpointercancel=e=>pt.delete(e.pointerId);
+cv.onpointerup=e=>{pt.delete(e.pointerId);gap=0;if(moved>8||pt.size)return;const q=xy(e),h=hits.map(h=>[Math.hypot(h.x-q[0],h.y-q[1]),h]).sort((a,b)=>a[0]-b[0])[0];if(!h||h[0]>24)return;const s=h[1].s;
+ if(s.length==1)open(s[0]);else{const m=d3.geoCentroid({type:'MultiPoint',coordinates:s.map(a=>a.ll)}),far=Math.max(...s.map(a=>d3.geoDistance(a.ll,m)));fly(m[0],m[1],clampK(Math.max(v.k*1.8,Math.min(W,H)*.3/base/Math.max(far,.01))))}};
+cv.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);v.k=clampK(v.k*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)));settle()},{passive:false});
+const zoom=f=>fly(v.lon,v.lat,clampK(v.k*f));$('in').onclick=()=>zoom(1.7);$('out').onclick=()=>zoom(1/1.7);
+cv.onkeydown=e=>{const s=12/v.k,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(m){e.preventDefault();v.lon+=m[0];v.lat=Math.max(-89,Math.min(89,v.lat+m[1]));settle()}else if(e.key=='+'||e.key=='=')zoom(1.4);else if(e.key=='-')zoom(1/1.4)};
+
+setLayer('heat');
+const get=f=>fetch('data/'+f+'.json').then(r=>{if(!r.ok)throw Error(f);return r.json()});
+Promise.all(['land-50m','countries-110m','heat','ice'].map(get)).then(([l,w,h,ice])=>{
+ D.heat=h;D.low=topojson.feature(w,w.objects.land);
+ D.ice={};for(const y in ice)D.ice[y]={type:'MultiPolygon',coordinates:ice[y].filter(r=>r.length>=14).map(r=>{r=r.slice();const a=r[0],b=r[r.length-1];if(a[0]!=b[0]||a[1]!=b[1])r.push(a);return d3.geoArea({type:'Polygon',coordinates:[r]})>2*Math.PI?[r.reverse()]:[r]})};
+ D.land=topojson.feature(l,l.objects.land);$('load').remove();size();
+ const at=()=>{const s=S.find(s=>'#'+s.id==location.hash);if(s&&s!==sel)open(s,true);else if(!s&&L[location.hash.slice(1)])setLayer(location.hash.slice(1),true)};at();addEventListener('hashchange',at);document.fonts&&document.fonts.ready.then(paint);
+}).catch(()=>{$('load').textContent='The globe’s data did not load. Refresh to try again; the stories still work.'});
+}
+</script></body></html>
