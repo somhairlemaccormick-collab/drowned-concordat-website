@@ -9,6 +9,8 @@ Pages are served without `.html` (Netlify "pretty URLs"), so `world.html` is at 
 - `books.html` – the series and novellas
 - `cast.html` – cast and factions (spoiler-free)
 - `world.html` – world guide (spoiler-free)
+- `map/` – interactive map of the books' world (spoiler-free)
+- `globe/` – interactive globe of the true stories in Before the Bulwark
 - `images/world/` – art for the world guide
 - `posts/` – Dispatches blog posts, one Markdown file each (`YYYY-MM-DD-slug.md`)
 - `dispatches/` – generated blog pages and RSS feed (don't edit by hand)
